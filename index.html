@@ -25,6 +25,40 @@
       justify-content: center;
       min-height: 100vh;
       overflow: hidden;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    .top-left-brand {
+      position: fixed;
+      top: 20px;
+      left: 24px;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      color: rgba(255, 255, 255, 0.45);
+      user-select: none;
+      z-index: 100;
+      animation: voidPulse 3s ease-in-out infinite;
+    }
+
+    @keyframes voidPulse {
+      0%, 100% {
+        opacity: 0.35;
+        text-shadow: 0 0 6px rgba(255, 255, 255, 0.1);
+        transform: translateY(0px);
+      }
+      50% {
+        opacity: 0.95;
+        text-shadow: 0 0 12px rgba(255, 255, 255, 0.55);
+        transform: translateY(-1px);
+      }
+    }
+
+    main {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
     }
 
     .character-container {
@@ -46,6 +80,36 @@
       transition: opacity 1s ease;
     }
 
+    .download-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 26px;
+      background: rgba(24, 24, 27, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      border-radius: 99px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .download-btn:hover {
+      background: rgba(39, 39, 42, 0.95);
+      border-color: rgba(255, 255, 255, 0.3);
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.12);
+      transform: translateY(-2px);
+    }
+
+    .download-btn:active {
+      transform: translateY(0) scale(0.98);
+    }
+
     @keyframes float {
       0%, 100% { transform: translateY(0px); }
       50% { transform: translateY(-35px); }
@@ -55,73 +119,76 @@
       0%, 100% { transform: scale(1); opacity: 1; }
       50% { transform: scale(0.6); opacity: 1; }
     }
+
+    #toast-container {
+      position: fixed;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column-reverse;
+      gap: 12px;
+      z-index: 9999;
+      pointer-events: none;
+    }
+
+    .toast-message {
+      background: rgba(24, 24, 27, 0.85); 
+      backdrop-filter: blur(12px); 
+      -webkit-backdrop-filter: blur(12px);
+      color: #ffffff;
+      padding: 12px 24px;
+      border-radius: 99px;
+      font-size: 14px;
+      font-weight: 500;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      text-align: center;
+      white-space: nowrap;
+      animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards, 
+                 fadeOut 0.3s ease-in 1.2s forwards;
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: translateY(20px) scale(0.9); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes fadeOut {
+      0% { opacity: 1; }
+      100% { opacity: 0; }
+    }
   </style>
 </head>
 <body>
+
+  <div class="top-left-brand">darkvoid</div>
 
   <main>
     <div class="character-container">
       <img src="dance.gif" alt="" class="anime-gif">
     </div>
+    <a href="https://drive.google.com/uc?export=download&id=1OiG7hspuGZ_TCBHJVCpjLbQDrdF_yLEl" download class="download-btn">darkboard download</a>
     <div class="shadow"></div>
   </main>
 
-<div id="toast-container"></div>
+  <div id="toast-container"></div>
 
-<style>
-    #toast-container {
-        position: fixed;
-        bottom: 40px;
-        left: 50%;
-        transform: translateX(-50%);
-        display: flex;
-        flex-direction: column-reverse;
-        gap: 12px;
-        z-index: 9999;
-        pointer-events: none;
-    }
-    .toast-message {
-        background: rgba(24, 24, 27, 0.85); 
-        backdrop-filter: blur(12px); 
-        -webkit-backdrop-filter: blur(12px);
-        color: #ffffff;
-        padding: 12px 24px;
-        border-radius: 99px;
-        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-        font-size: 14px;
-        font-weight: 500;
-        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        text-align: center;
-        white-space: nowrap;
-        
-        animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards, 
-                   fadeOut 0.3s ease-in 1.2s forwards;
-    }
-    @keyframes popIn {
-        0% { opacity: 0; transform: translateY(20px) scale(0.9); }
-        100% { opacity: 1; transform: translateY(0) scale(1); }
-    }
-    @keyframes fadeOut {
-        0% { opacity: 1; }
-        100% { opacity: 0; }
-    }
-</style>
-<script>
-   document.addEventListener('contextmenu',function(e){
-  e.preventDefault();
-  var t=document.createElement('div');
-  t.className='toast-message';
-  t.textContent='🛡️ Context menu is not allowed';
-  document.getElementById('toast-container').appendChild(t);
-  setTimeout(function(){t.remove()},1500);
-});
-document.addEventListener('keydown', function(event) {
-    // Check if the pressed key is F12 (keyCode 123)
-    if (event.key === 'F12' || event.keyCode === 123) {
-      event.preventDefault();
-    }
-  });
-</script>
+  <script>
+    document.addEventListener('contextmenu', function(e) {
+      e.preventDefault();
+      var t = document.createElement('div');
+      t.className = 'toast-message';
+      t.textContent = '🛡️ Context menu is not allowed';
+      document.getElementById('toast-container').appendChild(t);
+      setTimeout(function() { t.remove(); }, 1500);
+    });
+
+    document.addEventListener('keydown', function(event) {
+      if (event.key === 'F12' || event.keyCode === 123) {
+        event.preventDefault();
+      }
+    });
+  </script>
 </body>
 </html>
